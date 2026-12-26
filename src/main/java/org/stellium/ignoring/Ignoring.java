@@ -26,6 +26,7 @@ public class Ignoring implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("Initialized");
+        IgnoringConfig.init();
         ClientCommandRegistrationCallback.EVENT.register(IgnoringCommands::register);
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("ignoring", "category"));
 
