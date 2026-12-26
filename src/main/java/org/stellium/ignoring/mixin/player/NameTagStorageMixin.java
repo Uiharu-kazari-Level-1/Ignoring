@@ -16,7 +16,7 @@ import static org.stellium.ignoring.util.ArgbUtils.swapAlpha;
 @Mixin(SubmitNodeCollection.class)
 public class NameTagStorageMixin {
     @ModifyArg(
-        method = "submitNameTag",
+        method = "nameTag",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/client/renderer/feature/TextFeatureRenderer$Content$Text;<init>(FFLnet/minecraft/util/FormattedCharSequence;ZIII)V"
@@ -29,7 +29,7 @@ public class NameTagStorageMixin {
     }
 
     @ModifyArg(
-        method = "submitNameTag",
+        method = "nameTag",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/client/renderer/feature/TextFeatureRenderer$Content$Text;<init>(FFLnet/minecraft/util/FormattedCharSequence;ZIII)V"
