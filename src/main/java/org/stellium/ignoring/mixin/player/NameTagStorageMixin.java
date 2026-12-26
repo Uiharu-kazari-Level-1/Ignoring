@@ -23,7 +23,7 @@ public class NameTagStorageMixin {
         ),
         index = 4
     )
-    private int ignoring$adjustLabelColor(int color) {
+    private static int ignoring$adjustLabelColor(int color) {
         if (EntityCaptures.MAIN.getEntity() == null) return color;
         return swapAlpha(color, IgnoringConfig.get().transparency);
     }
@@ -36,7 +36,7 @@ public class NameTagStorageMixin {
         ),
         index = 5
     )
-    private int ignoring$adjustLabelBackgroundColor(int backgroundColor) {
+    private static int ignoring$adjustLabelBackgroundColor(int backgroundColor) {
         if (EntityCaptures.MAIN.getEntity() == null) return backgroundColor;
         return swapAlpha(backgroundColor, IgnoringConfig.get().transparency);
     }
