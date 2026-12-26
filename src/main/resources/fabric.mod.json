@@ -23,10 +23,10 @@
     "ignoring.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": ">=0.20.1",
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
     "java": ">=25",
-    "cloth-config": ">=26.1.154"
+    "cloth-config": ">=26.3.172"
   }
 }
