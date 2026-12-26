@@ -11,65 +11,39 @@ import org.stellium.ignoring.entity.EntityCaptures;
 import org.stellium.ignoring.mixin.accessor.RenderTypeAccessor;
 import org.stellium.ignoring.mixin.accessor.RenderSetupAccessor;
 import org.stellium.ignoring.mixin.accessor.TextureBindingAccessor;
-
 import java.util.Map;
 import java.util.function.Supplier;
 
-
-/*
- * This file is part of Transparent-Entities(https://github.com/LopyMine/Transparent-Entities)
- * Copyright (C) LopyMine(https://github.com/LopyMine)
- *
- * Modified by stellium1 in Ignoring(https://github.com/stellium1/Ignoring).
- * Licensed under the GNU Lesser General Public License v3.0
-*/
 public class TransparencyLayers {
-
-	static {
-		IgnoringConfig.init();
-	}
+    static { IgnoringConfig.init(); }
 
     public static RenderType getArmorLayer(boolean cull, Identifier texture, Supplier<RenderType> original) {
         if (canReplaceRenderLayer()) {
-            if (cull) {
-                return RenderTypes.entityTranslucentCullItemTarget(texture);
-            } else {
-                return RenderTypes.entityTranslucent(texture);
-            }
+            return cull ? RenderTypes.entityTranslucentCull(texture) : RenderTypes.entityTranslucent(texture);
         }
         return original.get();
     }
 
-	public static RenderType getLayer(Identifier texture, Supplier<RenderType> original) {
-		if (canReplaceRenderLayer()) {
-			return RenderTypes.entityTranslucentCullItemTarget(texture);
-		}
-		return original.get();
-	}
+    public static RenderType getLayer(Identifier texture, Supplier<RenderType> original) {
+        if (canReplaceRenderLayer()) return RenderTypes.entityTranslucentCull(texture);
+        return original.get();
+    }
 
-	public static RenderType getItemLayer(RenderType original) {
-		if (!canReplaceRenderLayer()) {
-			return original;
-		}
+    public static RenderType getItemLayer(RenderType original) {
+        if (!canReplaceRenderLayer()) return original;
+        Identifier texture = getTextureLocation(original);
+        if (TextureAtlas.LOCATION_BLOCKS.equals(texture)) return Sheets.translucentBlockItemSheet();
+        return Sheets.translucentItemSheet();
+    }
 
-		Identifier texture = getTextureLocation(original);
-		if (TextureAtlas.LOCATION_BLOCKS.equals(texture)) {
-			return Sheets.translucentBlockItemSheet();
-		}
-
-		return Sheets.translucentItemSheet();
-	}
-
-	    public static RenderType getItemLayer(Supplier<RenderType> original) {
-	        return getItemLayer(original.get());
-	    }
+    public static RenderType getItemLayer(Supplier<RenderType> original) {
+        return getItemLayer(original.get());
+    }
 
     private static Identifier getTextureLocation(RenderType layer) {
         try {
             Map<String, Object> textures = ((RenderSetupAccessor) (Object) ((RenderTypeAccessor) (Object) layer).ignoring$getState()).ignoring$getTextures();
-            if (textures == null || textures.isEmpty()) {
-                return null;
-            }
+            if (textures == null || textures.isEmpty()) return null;
             Object textureSpec = textures.values().iterator().next();
             return ((TextureBindingAccessor) textureSpec).ignoring$getLocation();
         } catch (Exception ignored) {
@@ -77,25 +51,11 @@ public class TransparencyLayers {
         }
     }
 
-	private static boolean canReplaceRenderLayer() {
-		IgnoringConfig config;
-		try {
-			config = IgnoringConfig.get();
-		} catch (Exception e) {
-			return false;
-		}
-		config = IgnoringConfig.get();
-		if (config == null) {
-			return false;
-		}
-		if (!config.ignoreRender) {
-			return false;
-		}
-		Entity entity = EntityCaptures.MAIN.getEntity();
-		if (entity == null) {
-			return false;
-		}
-		return config.shouldIgnorePlayer(entity);
-	}
-
+    private static boolean canReplaceRenderLayer() {
+        IgnoringConfig config;
+        try { config = IgnoringConfig.get(); } catch (Exception e) { return false; }
+        if (config == null || !config.ignoreRender) return false;
+        Entity entity = EntityCaptures.MAIN.getEntity();
+        return entity != null && config.shouldIgnorePlayer(entity);
+    }
 }
