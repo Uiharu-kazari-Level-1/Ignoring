@@ -28,7 +28,7 @@ import org.stellium.ignoring.util.ArgbUtils;
 public class ItemFeatureRendererMixin {
 
     @ModifyVariable(
-            method = "renderItem(Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/OutlineBufferSource;Lnet/minecraft/client/renderer/SubmitNodeStorage$ItemSubmit;)V",
+            method = "prepareMainSubmit(Lnet/minecraft/client/renderer/feature/ItemFeatureRenderer$Submit;)V",
             at = @At(value = "STORE"),
             ordinal = 0
     )
@@ -37,7 +37,7 @@ public class ItemFeatureRendererMixin {
     }
 
     @ModifyArg(
-            method = "renderItem(Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/OutlineBufferSource;Lnet/minecraft/client/renderer/SubmitNodeStorage$ItemSubmit;)V",
+            method = "prepareMainSubmit(Lnet/minecraft/client/renderer/feature/ItemFeatureRenderer$Submit;)V",
             at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/QuadInstance;setColor(I)V"),
             index = 0
     )
