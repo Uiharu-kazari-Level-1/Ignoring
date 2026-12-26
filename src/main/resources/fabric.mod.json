@@ -10,7 +10,7 @@
   },
   "license": "MIT",
   "icon": "assets/ignoring/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "main": [
       "org.stellium.ignoring.Ignoring"
@@ -22,6 +22,9 @@
   "mixins": [
     "ignoring.mixins.json"
   ],
+  "suggests": {
+    "modmenu": "*"
+  },
   "depends": {
     "fabricloader": ">=0.20.1",
     "fabric-api": "*",
