@@ -15,7 +15,6 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 public class TransparencyLayers {
-    static { IgnoringConfig.init(); }
 
     public static RenderType getArmorLayer(boolean cull, Identifier texture, Supplier<RenderType> original) {
         if (canReplaceRenderLayer()) {
