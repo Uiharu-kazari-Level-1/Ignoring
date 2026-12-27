@@ -3,6 +3,7 @@ package org.stellium.ignoring.mixin.network;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
+import net.minecraft.network.protocol.game.ClientboundPlayerChatPacket;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.Component;
@@ -17,6 +18,24 @@ import java.util.Optional;
 
 @Mixin(ClientPacketListener.class)
 public class ClientPlayNetworkHandlerMixin {
+    @Inject(method = "handlePlayerChat", at = @At("HEAD"), cancellable = true)
+    private void ignoring$filterPlayerChat(ClientboundPlayerChatPacket packet, CallbackInfo ci) {
+        IgnoringConfig config = IgnoringConfig.get();
+        if (!config.ignoreChat) return;
+
+        if (config.ignoreEveryone) {
+            ci.cancel();
+            return;
+        }
+
+        Minecraft client = Minecraft.getInstance();
+        if (client.getConnection() == null) return;
+        var playerInfo = client.getConnection().getPlayerInfo(packet.sender());
+        if (playerInfo != null && config.isPlayerIgnored(playerInfo.getProfile().name())) {
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "handleSystemChat", at = @At("HEAD"), cancellable = true)
     private void onGameMessage(ClientboundSystemChatPacket packet, CallbackInfo ci) {
         IgnoringConfig config = IgnoringConfig.get();
