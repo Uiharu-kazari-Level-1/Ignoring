@@ -17,7 +17,8 @@
     "layers.RenderLayerMixin",
     "network.ClientPlayNetworkHandlerMixin",
     "player.EntityRenderDispatcherMixin",
-    "player.NameTagStorageMixin"
+    "player.NameTagStorageMixin",
+    "PlayerEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
