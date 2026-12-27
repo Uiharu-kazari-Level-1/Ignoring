@@ -17,7 +17,6 @@
     "layers.RenderLayerMixin",
     "network.ClientPlayNetworkHandlerMixin",
     "player.EntityRenderDispatcherMixin",
-    "player.LivingEntityRendererMixin",
     "player.NameTagStorageMixin"
   ],
   "injectors": {
