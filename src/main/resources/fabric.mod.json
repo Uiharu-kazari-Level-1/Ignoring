@@ -6,9 +6,9 @@
   "description": "차단했는데 머라함?",
   "authors": ["stellium"],
   "contact": {
-    "repo": "https://github.com/stellium1/Ignoring"
+    "repo": "https://github.com/Uiharu-kazari-Level-1/Ignoring"
   },
-  "license": "MIT",
+  "license": "LGPL-3.0-only",
   "icon": "assets/ignoring/icon.png",
   "environment": "client",
   "entrypoints": {
