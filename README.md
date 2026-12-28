@@ -1,5 +1,7 @@
 # Ignoring
 
+[![Build Fabric mod](https://github.com/Uiharu-kazari-Level-1/Ignoring/actions/workflows/build-26.3.yml/badge.svg?branch=26.3-port)](https://github.com/Uiharu-kazari-Level-1/Ignoring/actions/workflows/build-26.3.yml)
+
 A client-side Fabric mod for ignoring unwanted players in Minecraft.
 
 This fork contains a **Minecraft Java 26.3** port of [Ignoring](https://github.com/stellium1/Ignoring), originally created by [stellium1](https://github.com/stellium1).
