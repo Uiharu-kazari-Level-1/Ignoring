@@ -10,7 +10,7 @@ This fork contains a **Minecraft Java 26.3** port of [Ignoring](https://github.c
 
 **Latest port:** [Ignoring v2.1 for Minecraft 26.3](https://github.com/Uiharu-kazari-Level-1/Ignoring/releases/tag/v2.1-26.3)
 
-[Browse all releases](https://github.com/Uiharu-kazari-Level-1/Ignoring/releases) · [Modrinth versions](https://modrinth.com/mod/ignoring/versions)
+[Browse all releases](https://github.com/Uiharu-kazari-Level-1/Ignoring/releases) · [Original project's Modrinth page (legacy versions)](https://modrinth.com/mod/ignoring/versions)
 
 ## Features
 
