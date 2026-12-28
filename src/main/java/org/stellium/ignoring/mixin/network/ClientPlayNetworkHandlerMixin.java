@@ -37,7 +37,7 @@ public class ClientPlayNetworkHandlerMixin {
         ClientPacketListener connection = (ClientPacketListener) (Object) this;
         PlayerInfo sender = connection.getPlayerInfo(packet.sender());
         if (sender != null && config.isPlayerIgnored(sender.getProfile().name())) {
-            ChatListenerMixin.markIgnored(packet.sender(), packet.index());
+            ChatIgnoreTracker.markIgnored(packet.sender(), packet.index());
         }
     }
 
