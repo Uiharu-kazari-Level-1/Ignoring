@@ -61,6 +61,10 @@ java {
 }
 
 jar {
+    // Do not package the obsolete tracker class from the old Mixin-only package.
+    // This is defensive against stale compiled outputs surviving source relocation.
+    exclude("org/stellium/ignoring/mixin/network/ChatIgnoreTracker*.class")
+
     archiveFileName = "${project.base.archivesName.get()}-${project.minecraft_version}+${version}.${project.jar.archiveExtension.get()}"
     from("LICENSE") {
         rename { "${it}_${project.base.archivesName.get()}" }
