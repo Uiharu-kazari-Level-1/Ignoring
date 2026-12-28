@@ -1,5 +1,7 @@
 package org.stellium.ignoring.mixin.network;
 
+import org.stellium.ignoring.network.ChatIgnoreTracker;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
