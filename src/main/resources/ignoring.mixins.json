@@ -16,6 +16,7 @@
     "item.ItemFeatureRendererMixin",
     "layers.RenderLayerMixin",
     "network.ClientPlayNetworkHandlerMixin",
+    "network.ChatListenerMixin",
     "player.EntityRenderDispatcherMixin",
     "player.NameTagStorageMixin",
     "PlayerEntityRendererMixin"
