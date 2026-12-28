@@ -72,8 +72,13 @@ public class IgnoringConfig implements ConfigData {
             return false;
         }
 
+        // The local player must never be treated as an ignore target.
+        if (isLocalPlayer(player)) {
+            return false;
+        }
+
         if (ignoreEveryone) {
-            return !isLocalPlayer(player);
+            return true;
         }
 
         return isListedName(player.getScoreboardName())
@@ -86,8 +91,13 @@ public class IgnoringConfig implements ConfigData {
             return false;
         }
 
+        // Apply the self-exclusion before both ignore modes, including the explicit list.
+        if (isLocalPlayerName(playerName)) {
+            return false;
+        }
+
         if (ignoreEveryone) {
-            return !isLocalPlayerName(playerName);
+            return true;
         }
 
         return ignoredPlayerList.contains(playerName);
