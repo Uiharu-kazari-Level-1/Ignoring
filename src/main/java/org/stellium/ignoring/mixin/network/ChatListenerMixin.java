@@ -1,5 +1,7 @@
 package org.stellium.ignoring.mixin.network;
 
+import org.stellium.ignoring.network.ChatIgnoreTracker;
+
 import com.mojang.authlib.GameProfile;
 import net.minecraft.client.multiplayer.chat.ChatListener;
 import net.minecraft.network.chat.ChatType.Bound;
