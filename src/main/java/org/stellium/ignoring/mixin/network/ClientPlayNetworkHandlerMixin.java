@@ -3,6 +3,9 @@ package org.stellium.ignoring.mixin.network;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
+import net.minecraft.network.protocol.game.ClientboundPlayerChatPacket;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.multiplayer.chat.ChatListener;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.Component;
@@ -17,6 +20,27 @@ import java.util.Optional;
 
 @Mixin(ClientPacketListener.class)
 public class ClientPlayNetworkHandlerMixin {
+    // Evaluate ignore rules at the packet-handler boundary, but never cancel the
+    // packet: vanilla must advance global chat indices and validate signatures.
+    @Inject(
+        method = "handlePlayerChat",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/multiplayer/chat/ChatListener;handlePlayerChatMessage(Lnet/minecraft/network/chat/PlayerChatMessage;Lcom/mojang/authlib/GameProfile;Lnet/minecraft/network/chat/ChatType$Bound;)V",
+            shift = At.Shift.BEFORE
+        )
+    )
+    private void ignoring$markPlayerChatHidden(ClientboundPlayerChatPacket packet, CallbackInfo ci) {
+        IgnoringConfig config = IgnoringConfig.get();
+        if (!config.ignoreChat) return;
+
+        ClientPacketListener connection = (ClientPacketListener) (Object) this;
+        PlayerInfo sender = connection.getPlayerInfo(packet.sender());
+        if (sender != null && config.isPlayerIgnored(sender.getProfile().name())) {
+            ChatListenerMixin.markIgnored(packet.sender(), packet.index());
+        }
+    }
+
     @Inject(method = "handleSystemChat", at = @At("HEAD"), cancellable = true)
     private void onGameMessage(ClientboundSystemChatPacket packet, CallbackInfo ci) {
         IgnoringConfig config = IgnoringConfig.get();
