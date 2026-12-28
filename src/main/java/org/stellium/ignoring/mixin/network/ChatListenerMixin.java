@@ -15,6 +15,7 @@ import java.time.Instant;
 
 @Mixin(ChatListener.class)
 public abstract class ChatListenerMixin {
+    // Keep signed-chat filtering in the display stage; never cancel the inbound packet.
     @Inject(method = "showMessageToPlayer", at = @At("HEAD"), cancellable = true)
     private void ignoring$filterPlayerChat(
             Bound boundChatType,
