@@ -64,7 +64,7 @@ public class ClientPlayNetworkHandlerMixin {
     private static Component trimTailOne(Component original) {
         List<Style> styles = new ArrayList<>();
         List<String> strings = new ArrayList<>();
-        original.visit((style, string) -> { styles.add(style); strings.add(string); return Optional.empty(); }, Style.EMPTY);
+        original.visitUnbounded((style, string) -> { styles.add(style); strings.add(string); return Optional.empty(); }, Style.EMPTY);
         int pi = strings.size() - 1;
         int off = (pi >= 0 && strings.get(pi) != null) ? strings.get(pi).length() : 0;
         if (pi < 0) return null;
