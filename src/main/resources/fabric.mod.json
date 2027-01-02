@@ -30,6 +30,6 @@
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
     "java": ">=25",
-    "cloth-config": ">=26.3.172"
+    "cloth-config": ">=26.4.173"
   }
 }
