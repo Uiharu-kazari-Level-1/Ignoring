@@ -11,8 +11,6 @@
     "armor.EquipmentRendererMixin",
     "block.ModelBlockRendererMixin",
     "fixes.GameRendererMixin",
-    "hud.PlayerListHudInvoker",
-    "hud.PlayerTabOverlayMixin",
     "item.ItemFeatureRendererMixin",
     "layers.RenderLayerMixin",
     "network.ClientPlayNetworkHandlerMixin",
