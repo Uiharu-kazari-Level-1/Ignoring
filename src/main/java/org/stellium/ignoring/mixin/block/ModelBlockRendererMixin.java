@@ -39,17 +39,12 @@ public class ModelBlockRendererMixin {
         }
 
         int transparency = IgnoringConfig.get().transparency;
-        int[] oldColors = new int[4];
-        for (int vertex = 0; vertex < 4; vertex++) {
-            oldColors[vertex] = instance.getColor(vertex);
-            instance.setColor(vertex, ArgbUtils.applyAlpha(oldColors[vertex], transparency));
-        }
+        int oldColor = instance.getColor();
+        instance.setColor(ArgbUtils.applyAlpha(oldColor, transparency));
         try {
             original.call(output, x, y, z, quad, instance);
         } finally {
-            for (int vertex = 0; vertex < 4; vertex++) {
-                instance.setColor(vertex, oldColors[vertex]);
-            }
+            instance.setColor(oldColor);
         }
     }
 }
