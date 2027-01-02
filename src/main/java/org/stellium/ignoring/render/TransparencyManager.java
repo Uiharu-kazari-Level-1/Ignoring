@@ -34,7 +34,8 @@ public class TransparencyManager {
         float b = distance - fullHidingDistance;
         if (a <= 0F || b <= 0F) return (int) (minHidingValue * 255F);
         if (b >= a) return 255;
-        return (int) (Mth.clamp((minHidingValue + ((1F - minHidingValue) * (b / a))), 0F, 1F) * 255F);
+        float alpha = minHidingValue + ((1F - minHidingValue) * (b / a));
+        return (int) (Math.max(0F, Math.min(1F, alpha)) * 255F);
     }
 
     private static int getColorForYourself(int original) {
